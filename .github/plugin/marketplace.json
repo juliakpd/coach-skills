@@ -1,11 +1,11 @@
 {
-  "name": "agent-skills",
+  "name": "coach-skills",
   "metadata": {
-    "description": "Shared agent skills, packaged as plugins. Tool-agnostic method files, per-tool wrappers.",
+    "description": "Coach Skills Marketplace — reusable agent skills for coaching work. Tool-agnostic method files, per-tool wrappers.",
     "version": "0.1.0"
   },
   "owner": {
-    "name": "agent-skills maintainers"
+    "name": "Coach Skills Marketplace maintainers"
   },
   "plugins": [
     {

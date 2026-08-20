@@ -1,83 +1,98 @@
-# agent-skills
+# Coach Skills Marketplace
 
-Shared agent skills, packaged so other people can install them instead of copying files around.
+Reusable agent skills for coaching work, packaged so other people can install them instead of
+being sent files.
 
-This repo is **two things at once**, on purpose:
+## Skills vs plugins vs marketplace
 
-- a **plugin** (`plugins/repo-review/`) — installable on its own
-- a **marketplace** (`.github/plugin/marketplace.json`) — an index, so more plugins can be added later
+The names are confusing, so once, plainly:
 
-## What's in it
+- A **skill** is a single procedure in a Markdown file (`SKILL.md`). This is the thing you actually
+  use, and the thing worth writing.
+- A **plugin** is a box holding one or more skills (it can also hold agents, hooks and MCP servers).
+  It carries a version.
+- A **marketplace** is a shelf listing plugins. It is just a repo with a `marketplace.json` index.
+
+So: this is a marketplace of plugins, and the plugins contain skills. The name says "skills" because
+that is what you get out of it.
+
+## What's on the shelf
 
 | Plugin | Skills | What it does |
 |---|---|---|
 | `repo-review` | `context-review`, `review-feedback` | Review a repo's agent context files, then turn the findings into feedback someone can act on |
 
-## The idea
+## Where can this be used, and how
 
-The **method** is the asset: a skill is a plain Markdown file (`SKILL.md`), and every code-side tool
-reads those — GitHub Copilot, OpenCode, Claude Code, Cursor. The **plugin wrapper** is
-tool-specific and disposable. So the method is written once, and the packaging is cheap to redo if
-the tool landscape moves.
+### GitHub Copilot Mac app — no terminal needed
 
-That is what keeps this tool-agnostic without having to pick a winner first.
+1. Settings → **Plugins** → **Add marketplace**
+2. Enter this repository
+3. Pick `repo-review` and install
 
-## Try it without pushing anything
+Skills then show up under **Skills** and load themselves when relevant. This is the easiest route
+if you do not work in a terminal.
 
-A marketplace can be a local path, so the whole thing is testable before this repo exists anywhere
-remote. No account, no approval, no infrastructure:
+### GitHub Copilot CLI
 
 ```bash
-copilot plugin marketplace add /Users/<you>/Developer/agent-skills
-copilot plugin marketplace browse agent-skills
-copilot plugin install repo-review@agent-skills
+copilot plugin marketplace add <owner>/coach-skills
+copilot plugin marketplace browse coach-skills
+copilot plugin install repo-review@coach-skills
+```
+
+Or skip the marketplace entirely and install the plugin straight from the repo:
+
+```bash
+copilot plugin install <owner>/coach-skills:plugins/repo-review
+```
+
+Updating, listing, removing:
+
+```bash
+copilot plugin update repo-review     # or --all
 copilot plugin list
+copilot plugin uninstall repo-review
 ```
 
-Then in any repo: `copilot`, and ask for the review. The skills load on demand.
+The app and the CLI share one store, so anything installed in one shows up in the other.
 
-To undo: `copilot plugin uninstall repo-review` and
-`copilot plugin marketplace remove agent-skills`.
+### Any single repo, with no install at all
 
-## Share it with someone else
+Copy a `SKILL.md` into that repo at `.github/skills/<skill-name>/SKILL.md` and commit it. Both the
+app and the CLI read that folder, so the skill travels with the repo.
 
-Once it's pushed, there are two ways in. Both work; the first needs no marketplace at all.
+Use this when a skill only makes sense for one project. The catch: there is no version, so copies
+drift. For anything shared by more than one person, prefer the marketplace.
 
-**Install the plugin straight from the repo:**
+### Other tools
 
-```bash
-copilot plugin install <owner>/agent-skills:plugins/repo-review
-```
-
-**Or register the marketplace, then browse:**
-
-```bash
-copilot plugin marketplace add <owner>/agent-skills
-copilot plugin marketplace browse agent-skills
-copilot plugin install repo-review@agent-skills
-```
+Skills are plain Markdown, and `AGENTS.md` is read natively by OpenCode, Claude Code and Cursor
+too. The skill text carries over; only the packaging is tool-specific. That is the point of keeping
+the method in Markdown.
 
 ## Adding a plugin
 
-1. `plugins/<name>/plugin.json` — only `name` is required (kebab-case). `skills`, `agents`,
-   `hooks`, `mcpServers` point at where those live; they default to `skills/`, `agents/`,
-   `hooks.json`, `.mcp.json`.
+1. `plugins/<name>/plugin.json` — only `name` is required (kebab-case). `skills`, `agents`, `hooks`
+   and `mcpServers` say where those live, defaulting to `skills/`, `agents/`, `hooks.json`,
+   `.mcp.json`.
 2. Skills go in `plugins/<name>/skills/<skill-name>/SKILL.md`, each with `name` and `description`
-   in the frontmatter. The description is how the agent decides when to load it, so write it as a
+   in the frontmatter. The description is the trigger the agent matches on, so write it as a
    trigger, not a title.
-3. Add an entry to `.github/plugin/marketplace.json` with a `source` pointing at the plugin folder.
-4. Bump the version in both files when the content changes, otherwise nobody can tell what they have.
+3. Add an entry to `.github/plugin/marketplace.json` pointing at the plugin folder.
+4. Bump the version in both files whenever the content changes, otherwise nobody can tell what they
+   are running.
 
 ## House rules
 
 - **Name-free.** No client names, no colleagues' names, no confidential specifics. This repo is
-  meant to be shareable, and that only stays true if it's true from the start.
-- **One canonical copy.** A skill lives in exactly one place. If it also has to exist somewhere
-  else, that copy is downstream and gets re-synced, never edited in place.
-- **Method in Markdown, packaging around it.** Anything tool-specific belongs in the wrapper, not
-  in the skill text.
+  public, and that only stays safe if it is true from the first commit.
+- **One canonical copy.** A skill lives in exactly one place. Copies elsewhere are downstream and
+  get re-synced, never edited in place.
+- **Method in Markdown, tool details in the wrapper.** Nothing tool-specific belongs in the skill
+  text.
 
 ## Status
 
-Early. The point right now is to find out whether anyone actually reuses a skill someone else
-wrote. If nobody does, distribution was never the bottleneck and this stays small.
+Early, and deliberately small. The open question is whether anyone actually reuses a skill someone
+else wrote. If nobody does, distribution was never the bottleneck and this stays as it is.
