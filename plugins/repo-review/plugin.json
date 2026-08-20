@@ -1,0 +1,13 @@
+{
+  "name": "repo-review",
+  "description": "Review a repo's agent context files for quality and longevity, then turn the findings into feedback a colleague can act on.",
+  "version": "0.1.0",
+  "license": "MIT",
+  "keywords": [
+    "review",
+    "context-engineering",
+    "agents-md",
+    "feedback"
+  ],
+  "skills": "skills/"
+}

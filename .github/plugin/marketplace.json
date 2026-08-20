@@ -1,0 +1,25 @@
+{
+  "name": "agent-skills",
+  "metadata": {
+    "description": "Shared agent skills, packaged as plugins. Tool-agnostic method files, per-tool wrappers.",
+    "version": "0.1.0"
+  },
+  "owner": {
+    "name": "agent-skills maintainers"
+  },
+  "plugins": [
+    {
+      "name": "repo-review",
+      "description": "Review a repo's agent context files for quality and longevity, then turn the findings into feedback a colleague can act on.",
+      "version": "0.1.0",
+      "license": "MIT",
+      "keywords": [
+        "review",
+        "context-engineering",
+        "agents-md",
+        "feedback"
+      ],
+      "source": "./plugins/repo-review"
+    }
+  ]
+}
